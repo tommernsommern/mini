@@ -1,161 +1,408 @@
-.page {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 500ms var(--ease), transform 500ms var(--ease);
-}
-
-.ready {
-  opacity: 1;
-  transform: none;
-}
-
-.top {
+.topBar {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  right: 18px;
+  z-index: 20;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 2.5rem;
+  pointer-events: none;
 }
 
-.eyebrow {
-  margin: 0;
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  opacity: 0.75;
+.topBar > * {
+  pointer-events: auto;
 }
 
-.nav {
-  display: flex;
-  gap: 1.1rem;
-  font-weight: 600;
-}
-
-.nav a {
-  opacity: 0.8;
-  transition: opacity 160ms var(--ease);
-}
-
-.nav a:hover {
-  opacity: 1;
-}
-
-.hero {
-  min-height: min(72vh, 720px);
+.main {
+  padding: 76px 32px 60px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 2rem 0 3rem;
+  align-items: center;
 }
 
-.logo {
-  margin: 0;
-  font-size: clamp(5.5rem, 18vw, 11rem);
-  color: var(--ink);
-}
-
-.heroLine {
-  width: min(220px, 40vw);
-  height: 3px;
-  margin: 1.1rem 0 1.4rem;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--moss), var(--lime));
-  transform-origin: left center;
-  animation: pulseLine 2.8s var(--ease) infinite;
-}
-
-.tagline {
-  margin: 0;
-  max-width: 28rem;
-  font-size: clamp(1.1rem, 2.4vw, 1.35rem);
-  line-height: 1.45;
-  color: var(--ink-soft);
-}
-
-.ctaRow {
+.heroCard {
+  width: min(560px, 100%);
+  min-height: min(72vh, 620px);
+  background: var(--coral);
+  color: #fff;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  padding: 28px 36px 36px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.75rem;
+  flex-direction: column;
+  position: relative;
 }
 
-.how,
-.about {
-  margin-top: 3.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--line);
-}
-
-.how h2,
-.about h2 {
-  font-family: var(--font-display), serif;
-  font-size: clamp(1.8rem, 4vw, 2.4rem);
-  letter-spacing: -0.03em;
-  margin: 0 0 1.25rem;
-}
-
-.steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 1.25rem;
-}
-
-.steps li {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 1rem;
-  align-items: start;
-}
-
-.steps span {
-  font-family: var(--font-display), serif;
-  font-size: 1.4rem;
-  color: var(--moss);
-}
-
-.steps h3 {
-  margin: 0 0 0.35rem;
-  font-size: 1.1rem;
-}
-
-.steps p,
-.about p {
-  margin: 0;
-  max-width: 40rem;
-  line-height: 1.55;
-  color: var(--ink-soft);
-}
-
-.footer {
-  margin-top: 4rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
+.heroTop {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.75rem;
+  align-items: baseline;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.brand {
+  letter-spacing: -0.02em;
+}
+
+.tld {
   opacity: 0.75;
-  font-size: 0.95rem;
 }
 
-.footer .brand {
-  font-size: 1.4rem;
+.puzzleNo {
+  opacity: 0.75;
+  font-size: 13px;
+  font-weight: 700;
 }
 
-@media (max-width: 640px) {
-  .hero {
+.heroBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+  padding: 40px 0 20px;
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: clamp(42px, 9vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.guessWrap {
+  position: relative;
+  display: inline-block;
+}
+
+.guessWrap :global(.hand) {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-40%, -10%) rotate(-6deg);
+  font-size: 0.55em;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.heroMeta {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.qIcons {
+  display: flex;
+  gap: 22px;
+  opacity: 0.85;
+  margin: 6px 0 10px;
+}
+
+.qIcons span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qIcons em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.55;
+}
+
+.homeContent {
+  width: min(980px, 100%);
+  margin-top: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+  padding-bottom: 80px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.stepRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.reversed {
+  direction: ltr;
+}
+
+.stepText h3 {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.stepText p {
+  margin: 0;
+  max-width: 34rem;
+  line-height: 1.55;
+  color: rgba(17, 17, 17, 0.72);
+  font-weight: 500;
+}
+
+.mockCard {
+  border-radius: 24px;
+  padding: 22px;
+  min-height: 280px;
+  color: #fff;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mockCoral {
+  background: var(--coral);
+}
+
+.mockBlue {
+  background: var(--blue);
+}
+
+.mockYellow {
+  background: var(--yellow);
+  color: var(--ink-2);
+}
+
+.mockHead,
+.mockHeadDark {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.mockPrompt {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.mockInput {
+  display: flex;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.mockActions {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mockCalc {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  display: grid;
+  place-items: center;
+}
+
+.mockCta {
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mockScoreboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.answerBox {
+  background: #fff;
+  color: var(--ink-2);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+.miniLabel,
+.miniLabelDark {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.mockNum {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.mockNumDark {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--ink-2);
+}
+
+.unitDark {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.55;
+}
+
+.mockStat {
+  margin-top: 4px;
+}
+
+.mockFactor {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.mockFactor span {
+  color: var(--yellow);
+  font-size: 0.75em;
+}
+
+.mockCloser {
+  font-size: 13px;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+.mockBigScore {
+  font-size: 72px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  margin: 4px 0 12px;
+}
+
+.topPill {
+  display: inline-block;
+  background: var(--ink-2);
+  color: #fff;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.aboutCard {
+  margin-top: 18px;
+  background: var(--surface-2);
+  border-radius: 20px;
+  padding: 28px 32px;
+  box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.08);
+}
+
+.aboutCard p {
+  margin: 0;
+  line-height: 1.6;
+  font-weight: 500;
+  color: rgba(17, 17, 17, 0.78);
+  max-width: 48rem;
+}
+
+.faqList {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.faqItem {
+  background: var(--surface-2);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.06);
+}
+
+.faqQ {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.faqA {
+  padding: 0 20px 18px;
+  color: rgba(17, 17, 17, 0.7);
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.finalCta {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+@media (max-width: 760px) {
+  .main {
+    padding: 64px 12px 40px;
+  }
+
+  .heroCard {
     min-height: 70vh;
+    padding: 22px 20px 28px;
   }
 
-  .ctaRow {
-    flex-direction: column;
-    align-items: stretch;
+  .stepRow,
+  .reversed {
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
 
-  .ctaRow :global(a) {
+  .stepText {
     text-align: center;
+  }
+
+  .stepText p {
+    margin-inline: auto;
+  }
+
+  .homeContent {
+    gap: 56px;
+    margin-top: 48px;
   }
 }

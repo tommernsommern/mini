@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Calculator } from "@/components/Calculator";
 import { pickRound } from "@/lib/questions";
 import {
   averageMultiplier,
@@ -22,26 +23,14 @@ type Props = {
 
 type Phase = "guess" | "reveal" | "summary";
 
+const CARD_COLORS = ["#FF5E3A", "#4e6bff", "#f4d53b"] as const;
+
 function parseGuess(raw: string): number | null {
   const cleaned = raw.trim().replace(/,/g, "").replace(/\s+/g, "");
   if (!cleaned) return null;
-  // support 1.2e6 / 1.2E6 and plain decimals
   const n = Number(cleaned);
   if (!Number.isFinite(n)) return null;
   return n;
-}
-
-/** Safe arithmetic: numbers, + - * / % ** ( ), scientific notation */
-function evalArithmetic(expr: string): number | null {
-  const cleaned = expr.replace(/\s+/g, "");
-  if (!cleaned || !/^[0-9eE+.\-*/%()]+$/.test(cleaned)) return null;
-  if (/[eE]{2,}|[+\-]{3,}/.test(cleaned)) return null;
-  try {
-    const val = new Function(`"use strict"; return (${cleaned});`)();
-    return typeof val === "number" && Number.isFinite(val) ? val : null;
-  } catch {
-    return null;
-  }
 }
 
 export function GameRound({ category, onReplay, onChangeCategory }: Props) {
@@ -51,11 +40,15 @@ export function GameRound({ category, onReplay, onChangeCategory }: Props) {
   const [raw, setRaw] = useState("");
   const [guesses, setGuesses] = useState<(number | null)[]>([null, null, null]);
   const [calcOpen, setCalcOpen] = useState(false);
-  const [calcExpr, setCalcExpr] = useState("");
+  const [napkinOpen, setNapkinOpen] = useState(false);
 
   const q = questions[index];
+  const card = CARD_COLORS[index] ?? CARD_COLORS[0];
+  const darkInk = card === "#f4d53b";
   const scores = guesses.map((g, i) =>
-    g == null ? Number.POSITIVE_INFINITY : scoreMultiplier(g, questions[i].answer)
+    g == null
+      ? Number.POSITIVE_INFINITY
+      : scoreMultiplier(g, questions[i].answer)
   );
   const avg = averageMultiplier(scores.filter((_, i) => guesses[i] != null));
 
@@ -65,6 +58,7 @@ export function GameRound({ category, onReplay, onChangeCategory }: Props) {
     const next = [...guesses];
     next[index] = g;
     setGuesses(next);
+    setNapkinOpen(false);
     setPhase("reveal");
   }
 
@@ -76,13 +70,14 @@ export function GameRound({ category, onReplay, onChangeCategory }: Props) {
     setIndex((i) => i + 1);
     setRaw("");
     setPhase("guess");
+    setNapkinOpen(false);
   }
 
   if (!q) {
     return (
       <div className={styles.empty}>
         <p>Not enough questions in this category yet.</p>
-        <button type="button" className="btn" onClick={onChangeCategory}>
+        <button type="button" className="pill pill-dark" onClick={onChangeCategory}>
           Pick another
         </button>
       </div>
@@ -91,13 +86,21 @@ export function GameRound({ category, onReplay, onChangeCategory }: Props) {
 
   if (phase === "summary") {
     return (
-      <section className={`${styles.panel} fade-up`}>
-        <p className={styles.kicker}>Round complete</p>
+      <section
+        className={`${styles.card} fade-up`}
+        style={{ background: "#f4d53b", color: "#1a1f2b" }}
+      >
+        <div className={styles.cardTop}>
+          <span className={styles.brand}>
+            Mini<span className={styles.tld}>.gg</span>
+          </span>
+          <span className={styles.no}>Round</span>
+        </div>
+        <p className={styles.caps}>Score</p>
         <h2 className={styles.scoreHero}>{formatMultiplier(avg)}</h2>
-        <p className={styles.subline}>
-          average multiplier · top {mockTopPercent(avg)}% (local estimate)
-        </p>
+        <div className={styles.topPill}>Top {mockTopPercent(avg)}%</div>
 
+        <p className={`${styles.caps} ${styles.capsSpaced}`}>Questions</p>
         <ul className={styles.summaryList}>
           {questions.map((item, i) => {
             const g = guesses[i];
@@ -106,7 +109,7 @@ export function GameRound({ category, onReplay, onChangeCategory }: Props) {
               g == null ? "" : g > item.answer ? ">" : g < item.answer ? "<" : "=";
             return (
               <li key={item.id}>
-                <span className={styles.summaryPrompt}>{item.prompt}</span>
+                <span>{item.prompt}</span>
                 <span className={styles.summaryScore}>
                   {dir} {formatMultiplier(m)}
                 </span>
@@ -115,88 +118,141 @@ export function GameRound({ category, onReplay, onChangeCategory }: Props) {
           })}
         </ul>
 
-        <div className={styles.actions}>
-          <button type="button" className="btn btn-lime" onClick={onReplay}>
+        <div className={styles.footerRow}>
+          <button type="button" className={styles.whiteCta} onClick={onReplay}>
             Play again
           </button>
-          <button type="button" className="btn btn-ghost" onClick={onChangeCategory}>
-            Change category
+          <button type="button" className={styles.ghostDark} onClick={onChangeCategory}>
+            Categories
           </button>
         </div>
       </section>
     );
   }
+
+  const ink = darkInk ? "#1a1f2b" : "#fff";
 
   if (phase === "reveal") {
     const guess = guesses[index] ?? 0;
     const mult = scores[index];
     return (
-      <section className={`${styles.panel} fade-up`}>
-        <div className={styles.meta}>
-          <span>
-            Q{index + 1} / {questions.length}
-          </span>
-          <span className="brand">Mini</span>
-        </div>
-
-        <p className={styles.prompt}>{q.prompt}</p>
-
-        <div className={styles.revealGrid}>
-          <div>
-            <p className={styles.label}>You guessed</p>
-            <p className={styles.bigNum}>{formatAnswer(guess)}</p>
+      <>
+        <section
+          className={`${styles.card} fade-up`}
+          style={{ background: card, color: ink }}
+        >
+          <div className={styles.progressTop}>
+            <span className={styles.brand}>
+              Mini<span className={styles.tld}>.gg</span>
+            </span>
+            <div className={styles.progress}>
+              {[0, 1, 2].map((i) => (
+                <span
+                  key={i}
+                  className={`${styles.progItem} ${i === index ? styles.progActive : ""} ${i < index ? styles.progDone : ""}`}
+                >
+                  Q{i + 1}
+                </span>
+              ))}
+            </div>
+            <span className={styles.no}>
+              Q{index + 1} / {questions.length}
+            </span>
           </div>
-          <div>
-            <p className={styles.label}>Answer</p>
-            <p className={styles.bigNum}>{formatAnswer(q.answer)}</p>
-            {q.unit ? <p className={styles.unit}>{q.unit}</p> : null}
+
+          <div className={styles.revealGrid}>
+            <div>
+              <p className={styles.caps}>You guessed</p>
+              <p className={styles.bigNum}>{formatAnswer(guess)}</p>
+            </div>
+            <div
+              className={styles.answerPanel}
+              style={{
+                background: darkInk ? "rgba(26,31,43,0.08)" : "#fff",
+                color: "#1a1f2b",
+              }}
+            >
+              <p className={styles.capsDark}>Answer</p>
+              <p className={styles.bigNumDark}>{formatAnswer(q.answer)}</p>
+              {q.unit ? <p className={styles.unitDark}>{q.unit}</p> : null}
+            </div>
           </div>
-        </div>
 
-        <div className={styles.landed}>
-          <p className={styles.label}>You landed</p>
-          <p className={styles.landedValue}>
-            {formatMultiplier(mult)}{" "}
-            <em>{directionLabel(guess, q.answer)}</em>
-          </p>
-          <p className={styles.closer}>
-            closer than {mockPercentCloser(mult)}% of players (simulated)
-          </p>
-        </div>
+          <div className={styles.landed}>
+            <p className={styles.caps}>You landed</p>
+            <p className={styles.landedValue}>
+              {formatMultiplier(mult)}{" "}
+              <em style={{ color: darkInk ? "#c8451f" : "#f4d53b" }}>
+                {directionLabel(guess, q.answer)}
+              </em>
+            </p>
+            <p className={styles.closer}>
+              closer than {mockPercentCloser(mult)}% of players
+            </p>
+          </div>
 
-        <div className={styles.napkin}>
-          <p className={styles.label}>Napkin math</p>
-          <p>{q.napkin}</p>
-          <p className={styles.source}>Source: {q.source}</p>
-        </div>
+          <div className={styles.footerRow}>
+            <button
+              type="button"
+              className={styles.napkinBtn}
+              onClick={() => setNapkinOpen((o) => !o)}
+            >
+              Napkin math {napkinOpen ? "▾" : "▴"}
+            </button>
+            <button type="button" className={styles.whiteCta} onClick={nextQuestion}>
+              {index >= questions.length - 1 ? "See round score" : "Question next →"}
+            </button>
+          </div>
 
-        <div className={styles.actions}>
-          <button type="button" className="btn btn-lime" onClick={nextQuestion}>
-            {index >= questions.length - 1 ? "See round score" : "Question next →"}
-          </button>
-        </div>
-      </section>
+          {napkinOpen ? (
+            <div className={styles.napkinBody}>
+              <p>{q.napkin}</p>
+              <p className={styles.source}>Source: {q.source}</p>
+            </div>
+          ) : null}
+        </section>
+      </>
     );
   }
 
   return (
-    <section className={`${styles.panel} fade-up`}>
-      <div className={styles.meta}>
-        <span>
-          Q{index + 1} / {questions.length}
-        </span>
-        <span className="brand">Mini</span>
-      </div>
+    <>
+      <section
+        className={`${styles.card} fade-up`}
+        style={{ background: card, color: ink }}
+      >
+        <div className={styles.progressTop}>
+          <span className={styles.brand}>
+            Mini<span className={styles.tld}>.gg</span>
+          </span>
+          <div className={styles.progress}>
+            {[0, 1, 2].map((i) => (
+              <span
+                key={i}
+                className={`${styles.progItem} ${i === index ? styles.progActive : ""}`}
+              >
+                Q{i + 1}
+              </span>
+            ))}
+          </div>
+          <span className={styles.no}>
+            Q{index + 1} / {questions.length}
+          </span>
+        </div>
 
-      <p className={styles.prompt}>{q.prompt}</p>
+        <p className={styles.prompt}>{q.prompt}</p>
 
-      <label className={styles.inputWrap}>
-        <span className={styles.label}>Your guess {q.unit ? `· ${q.unit}` : ""}</span>
-        <div className={styles.inputRow}>
+        <div
+          className={styles.inputShell}
+          style={{
+            background: darkInk ? "rgba(26,31,43,0.08)" : "rgba(255,255,255,0.14)",
+          }}
+        >
           <input
             className={styles.input}
+            style={{ color: ink }}
             inputMode="decimal"
-            placeholder="e.g. 1500000 or 1.5e6"
+            placeholder="your guess"
             value={raw}
             onChange={(e) => setRaw(e.target.value)}
             onKeyDown={(e) => {
@@ -204,51 +260,52 @@ export function GameRound({ category, onReplay, onChangeCategory }: Props) {
             }}
             autoFocus
           />
+          <span className={styles.unit}>{q.unit || ""}</span>
+        </div>
+
+        <div className={styles.footerRow}>
           <button
             type="button"
-            className="btn btn-lime"
+            className={styles.calcBtn}
+            aria-label="Open calculator"
+            onClick={() => setCalcOpen(true)}
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden>
+              <rect
+                x="4"
+                y="3"
+                width="16"
+                height="18"
+                rx="2.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              />
+              <rect x="7" y="6" width="10" height="3" rx="0.5" fill="currentColor" />
+              <circle cx="8.5" cy="13" r="1" fill="currentColor" />
+              <circle cx="12" cy="13" r="1" fill="currentColor" />
+              <circle cx="15.5" cy="13" r="1" fill="currentColor" />
+              <circle cx="8.5" cy="17" r="1" fill="currentColor" />
+              <circle cx="12" cy="17" r="1" fill="currentColor" />
+              <circle cx="15.5" cy="17" r="1" fill="currentColor" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            className={styles.lockBtn}
             onClick={lockIn}
             disabled={parseGuess(raw) == null || parseGuess(raw) === 0}
           >
             Lock it in ↵
           </button>
         </div>
-      </label>
+      </section>
 
-      <button
-        type="button"
-        className={styles.calcToggle}
-        onClick={() => setCalcOpen((o) => !o)}
-      >
-        {calcOpen ? "Hide calculator" : "Show calculator"}
-      </button>
-
-      {calcOpen ? (
-        <div className={styles.calc}>
-          <input
-            className={styles.input}
-            value={calcExpr}
-            placeholder="e.g. 8e9 * 70 / 60"
-            onChange={(e) => setCalcExpr(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                const val = evalArithmetic(calcExpr);
-                if (val != null) setRaw(String(val));
-              }
-            }}
-          />
-          <button
-            type="button"
-            className="btn btn-ghost"
-            onClick={() => {
-              const val = evalArithmetic(calcExpr);
-              if (val != null) setRaw(String(val));
-            }}
-          >
-            Use result
-          </button>
-        </div>
-      ) : null}
-    </section>
+      <Calculator
+        open={calcOpen}
+        onClose={() => setCalcOpen(false)}
+        onUseResult={(n) => setRaw(String(n))}
+      />
+    </>
   );
 }

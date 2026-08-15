@@ -1,0 +1,220 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 22, 28, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 24px;
+}
+
+.shell {
+  display: flex;
+  flex-direction: row;
+  background: var(--surface-2);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.pad {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  background: repeating-linear-gradient(
+    #fffefb,
+    #fffefb 27px,
+    #eceadf 27px,
+    #eceadf 28px
+  );
+}
+
+.padHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 8px;
+  background: #fffefb;
+}
+
+.padTitle {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.padClear {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  background: transparent;
+  color: #a39d89;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.padContent {
+  flex: 1;
+  min-height: 280px;
+  border: 0;
+  resize: none;
+  padding: 6px 16px 16px;
+  font-size: 16px;
+  line-height: 28px;
+  color: #3a362b;
+  background: transparent;
+  outline: none;
+  font-family: inherit;
+}
+
+.calc {
+  width: 320px;
+  max-width: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.display {
+  background: var(--blue);
+  color: #fff;
+  border-radius: 999px;
+  padding: 16px 22px;
+  text-align: right;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  min-height: 60px;
+  font-variant-numeric: tabular-nums;
+  border: 0;
+  outline: none;
+  width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.key {
+  aspect-ratio: 1 / 1;
+  border-radius: 999px;
+  border: 0;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease, filter 0.12s ease;
+  color: #2a2f3a;
+  background: #eef0f5;
+  touch-action: manipulation;
+}
+
+.key:hover {
+  filter: brightness(0.96);
+}
+
+.key:active {
+  transform: scale(0.94);
+}
+
+.num {
+  background: #eef0f5;
+}
+
+.util {
+  background: #f4f5f9;
+  color: #4a5060;
+  font-size: 18px;
+}
+
+.clear {
+  background: #1a1f2b;
+  color: #fff;
+}
+
+.divide {
+  background: var(--purple);
+  color: #fff;
+}
+
+.multiply {
+  background: var(--coral);
+  color: #fff;
+}
+
+.minus {
+  background: var(--blue);
+  color: #fff;
+}
+
+.plus {
+  background: var(--green);
+  color: #fff;
+}
+
+.equals {
+  background: var(--yellow);
+  color: #1a1f2b;
+}
+
+.calcFooter {
+  display: flex;
+  gap: 8px;
+}
+
+.useBtn,
+.closeBtn {
+  flex: 1;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 14px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.useBtn {
+  background: var(--ink-2);
+  color: var(--yellow);
+}
+
+.closeBtn {
+  background: #eef0f5;
+  color: var(--ink-2);
+}
+
+@media (max-width: 640px) {
+  .shell {
+    flex-direction: column;
+    width: min(360px, 100%);
+    max-height: calc(100vh - 48px);
+    overflow: auto;
+  }
+
+  .pad {
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .padContent {
+    min-height: 120px;
+  }
+
+  .calc {
+    width: 100%;
+  }
+}
