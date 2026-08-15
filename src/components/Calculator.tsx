@@ -290,8 +290,8 @@ export function Calculator({ open, onClose, onUseResult }: Props) {
           <input
             className={styles.display}
             value={state.display}
-            inputMode="decimal"
             aria-label="Calculator display"
+            autoComplete="off"
             onChange={(e) => {
               const v = e.target.value.replace(/[^0-9.eE+\-]/g, "");
               setDisplayFrom((s) => ({
@@ -300,7 +300,6 @@ export function Calculator({ open, onClose, onUseResult }: Props) {
                 fresh: false,
               }));
             }}
-            onFocus={(e) => e.target.select()}
           />
           <div className={styles.grid}>
             {keys.map((k) => (

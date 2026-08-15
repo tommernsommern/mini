@@ -33,6 +33,49 @@ function parseGuess(raw: string): number | null {
   return n;
 }
 
+/** Format a typed guess with thousands separators, e.g. 1000000 -> 1,000,000 */
+function formatGuessTyping(input: string): string {
+  const stripped = input.replace(/,/g, "").replace(/\s+/g, "");
+  if (!stripped) return "";
+
+  // Keep scientific notation unformatted (from calculator)
+  if (/e/i.test(stripped)) {
+    const n = Number(stripped);
+    return Number.isFinite(n) ? formatGuessNumber(n) : stripped;
+  }
+
+  const neg = stripped.startsWith("-");
+  let body = neg ? stripped.slice(1) : stripped;
+  // digits and at most one dot
+  body = body.replace(/[^\d.]/g, "");
+  const dot = body.indexOf(".");
+  let intPart = dot === -1 ? body : body.slice(0, dot);
+  let decPart = dot === -1 ? null : body.slice(dot + 1).replace(/\./g, "");
+
+  intPart = intPart.replace(/\D/g, "");
+  if (intPart.length > 1) intPart = intPart.replace(/^0+(?=\d)/, "");
+
+  const withCommas = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const sign = neg ? "-" : "";
+  if (dot !== -1) {
+    return `${sign}${withCommas || "0"}.${decPart ?? ""}`;
+  }
+  return `${sign}${withCommas}`;
+}
+
+function formatGuessNumber(n: number): string {
+  if (!Number.isFinite(n)) return "";
+  const abs = Math.abs(n);
+  if (abs >= 1e15 || (abs > 0 && abs < 1e-6)) {
+    return String(n);
+  }
+  if (Number.isInteger(n)) return n.toLocaleString("en-US");
+  return n.toLocaleString("en-US", {
+    maximumFractionDigits: 10,
+    useGrouping: true,
+  });
+}
+
 export function GameRound({ category, onReplay, onChangeCategory }: Props) {
   const questions = useMemo(() => pickRound(category, 3), [category]);
   const [index, setIndex] = useState(0);
@@ -251,14 +294,16 @@ export function GameRound({ category, onReplay, onChangeCategory }: Props) {
           <input
             className={styles.input}
             style={{ color: ink }}
-            inputMode="decimal"
             placeholder="your guess"
             value={raw}
-            onChange={(e) => setRaw(e.target.value)}
+            enterKeyHint="done"
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            onChange={(e) => setRaw(formatGuessTyping(e.target.value))}
             onKeyDown={(e) => {
               if (e.key === "Enter") lockIn();
             }}
-            autoFocus
           />
           <span className={styles.unit}>{q.unit || ""}</span>
         </div>
@@ -304,7 +349,7 @@ export function GameRound({ category, onReplay, onChangeCategory }: Props) {
       <Calculator
         open={calcOpen}
         onClose={() => setCalcOpen(false)}
-        onUseResult={(n) => setRaw(String(n))}
+        onUseResult={(n) => setRaw(formatGuessNumber(n))}
       />
     </>
   );
