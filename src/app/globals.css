@@ -1,0 +1,161 @@
+:root {
+  --ink: #1a211c;
+  --ink-soft: #2c3830;
+  --paper: #eef3ec;
+  --paper-dim: #d9e4d6;
+  --chalk: #f4f7f2;
+  --moss: #3f6b4f;
+  --moss-deep: #2a4a36;
+  --lime: #c6e27a;
+  --lime-hot: #d9f08f;
+  --clay: #c47a4a;
+  --mist: rgba(238, 243, 236, 0.12);
+  --line: rgba(26, 33, 28, 0.14);
+  --shadow: 0 24px 60px rgba(18, 28, 22, 0.28);
+  --radius: 18px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body), "Manrope", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 700px at 10% -10%, #d7ebc8 0%, transparent 55%),
+    radial-gradient(900px 600px at 100% 0%, #f0e2c8 0%, transparent 45%),
+    linear-gradient(165deg, #e7efe4 0%, #d5e0d4 42%, #c9d6c8 100%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+  z-index: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  width: min(1080px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.25rem 0 4rem;
+}
+
+.brand {
+  font-family: var(--font-display), "Fraunces", serif;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+.btn {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 0.9rem 1.35rem;
+  background: var(--ink);
+  color: var(--chalk);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  transition: transform 180ms var(--ease), background 180ms var(--ease),
+    box-shadow 180ms var(--ease);
+  box-shadow: 0 10px 24px rgba(26, 33, 28, 0.18);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  background: var(--moss-deep);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-lime {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.btn-lime:hover {
+  background: var(--lime-hot);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+  border: 1px solid var(--line);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.fade-up {
+  animation: fadeUp 620ms var(--ease) both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseLine {
+  0%,
+  100% {
+    transform: scaleX(0.7);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes markIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) rotate(-2deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}

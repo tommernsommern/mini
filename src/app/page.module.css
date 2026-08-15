@@ -1,0 +1,161 @@
+.page {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 500ms var(--ease), transform 500ms var(--ease);
+}
+
+.ready {
+  opacity: 1;
+  transform: none;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  opacity: 0.75;
+}
+
+.nav {
+  display: flex;
+  gap: 1.1rem;
+  font-weight: 600;
+}
+
+.nav a {
+  opacity: 0.8;
+  transition: opacity 160ms var(--ease);
+}
+
+.nav a:hover {
+  opacity: 1;
+}
+
+.hero {
+  min-height: min(72vh, 720px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem 0 3rem;
+}
+
+.logo {
+  margin: 0;
+  font-size: clamp(5.5rem, 18vw, 11rem);
+  color: var(--ink);
+}
+
+.heroLine {
+  width: min(220px, 40vw);
+  height: 3px;
+  margin: 1.1rem 0 1.4rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--moss), var(--lime));
+  transform-origin: left center;
+  animation: pulseLine 2.8s var(--ease) infinite;
+}
+
+.tagline {
+  margin: 0;
+  max-width: 28rem;
+  font-size: clamp(1.1rem, 2.4vw, 1.35rem);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.how,
+.about {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.how h2,
+.about h2 {
+  font-family: var(--font-display), serif;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  letter-spacing: -0.03em;
+  margin: 0 0 1.25rem;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.steps span {
+  font-family: var(--font-display), serif;
+  font-size: 1.4rem;
+  color: var(--moss);
+}
+
+.steps h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.1rem;
+}
+
+.steps p,
+.about p {
+  margin: 0;
+  max-width: 40rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.footer {
+  margin-top: 4rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  opacity: 0.75;
+  font-size: 0.95rem;
+}
+
+.footer .brand {
+  font-size: 1.4rem;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 70vh;
+  }
+
+  .ctaRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ctaRow :global(a) {
+    text-align: center;
+  }
+}
