@@ -15,7 +15,7 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "Mini — Estimation Rounds",
+  title: "Mini - Estimation Rounds",
   description:
     "Guess hard-to-know numbers in 3-question rounds. Pick a category or go allrounder.",
 };

@@ -246,8 +246,8 @@ const BUILDINGS = [
 ];
 
 const BRIDGES = [
-  ["Danyang–Kunshan Grand Bridge", 164800],
-  ["Changhua–Kaohsiung Viaduct", 157317],
+  ["Danyang-Kunshan Grand Bridge", 164800],
+  ["Changhua-Kaohsiung Viaduct", 157317],
   ["Tianjin Grand Bridge", 113700],
   ["Weinan Weihe Grand Bridge", 79732],
   ["Bang Na Expressway", 54000],
@@ -326,8 +326,8 @@ const STADIUMS = [
   ["Kyle Field", 102733],
   ["Tiger Stadium (LSU)", 102321],
   ["Neyland Stadium", 101915],
-  ["Darrell K Royal–Texas Memorial Stadium", 100119],
-  ["Bryant–Denny Stadium", 100077],
+  ["Darrell K Royal-Texas Memorial Stadium", 100119],
+  ["Bryant-Denny Stadium", 100077],
   ["Melbourne Cricket Ground", 100024],
   ["Camp Nou", 99354],
   ["FNB Stadium", 94736],
@@ -531,12 +531,12 @@ for (const [name, pop] of COUNTRIES) {
     prompt: `What is the approximate population of ${name}?`,
     answer: pop,
     unit: "people",
-    napkin: `${name} is among the world's counted populations in UN / World Bank estimates — order-of-magnitude: think continents and megacity clusters.`,
+    napkin: `${name} is among the world's counted populations in UN / World Bank estimates: order-of-magnitude: think continents and megacity clusters.`,
     source: "UN World Population Prospects / World Bank (rounded)",
   });
   add({
     category: "geography",
-    prompt: `About how many people live in ${name} per square — wait, simpler: how many people live in ${name} (nearest major estimate)?`,
+    prompt: `About how many people live in ${name} per square (wait, simpler: how many people live in ${name} (nearest major estimate)?`,
     answer: pop,
     unit: "people",
     napkin: `Use known anchors: China/India ~1.4B, US ~330M, mid-size European countries ~10M.`,
@@ -550,7 +550,7 @@ for (const [name, pop] of CITIES) {
     prompt: `What is the approximate population of ${name}?`,
     answer: pop,
     unit: "people",
-    napkin: `Megacities often sit between 5M and 40M. Tokyo leads metro areas; many capitals land near 5–15M.`,
+    napkin: `Megacities often sit between 5M and 40M. Tokyo leads metro areas; many capitals land near 5-15M.`,
     source: "UN / national statistics (metro or city as named, rounded)",
   });
 }
@@ -561,7 +561,7 @@ for (const [name, km] of RIVERS) {
     prompt: `How long is the ${name} River (approx. length in km)?`,
     answer: km,
     unit: "km",
-    napkin: `World's longest rivers are ~6,000+ km. European majors are often 500–3,000 km.`,
+    napkin: `World's longest rivers are ~6,000+ km. European majors are often 500-3,000 km.`,
     source: "Encyclopedic river length compilations (rounded)",
   });
   add({
@@ -580,7 +580,7 @@ for (const [name, m] of MOUNTAINS) {
     prompt: `What is the elevation of ${name} in meters?`,
     answer: m,
     unit: "m",
-    napkin: `Eight-thousanders top ~8,000–8,850 m. Famous peaks outside Asia often sit 3,000–7,000 m.`,
+    napkin: `Eight-thousanders top ~8,000-8,850 m. Famous peaks outside Asia often sit 3,000-7,000 m.`,
     source: "Survey / climbing encyclopedia elevations",
   });
 }
@@ -602,7 +602,7 @@ for (const [name, m] of BRIDGES) {
     prompt: `What is the length of ${name} in meters?`,
     answer: m,
     unit: "m",
-    napkin: `Record bridges can be tens of kilometers. Famous suspension main spans are ~1–2 km.`,
+    napkin: `Record bridges can be tens of kilometers. Famous suspension main spans are ~1-2 km.`,
     source: "Engineering / bridge encyclopedias",
   });
 }
@@ -638,7 +638,7 @@ for (const [name, cap] of STADIUMS) {
     prompt: `What is the seating capacity of ${name}?`,
     answer: cap,
     unit: "seats",
-    napkin: `Large college football bowls exceed 100k. Major European football stadia often 60–90k.`,
+    napkin: `Large college football bowls exceed 100k. Major European football stadia often 60-90k.`,
     source: "Official stadium capacities",
   });
 }
@@ -646,10 +646,10 @@ for (const [name, cap] of STADIUMS) {
 for (const [label, val, unit] of FOOD) {
   add({
     category: "food",
-    prompt: `How many ${unit || "units"} — specifically: ${label}?`,
+    prompt: `How many ${unit || "units"} - specifically: ${label}?`,
     answer: val,
     unit: unit || "units",
-    napkin: `Nutrition labels and culinary measures are designed for napkin math — round boldly.`,
+    napkin: `Nutrition labels and culinary measures are designed for napkin math: round boldly.`,
     source: "USDA / standard culinary references",
   });
 }
@@ -693,7 +693,7 @@ for (const [label, val, unit] of SPORTS) {
     prompt: `What is / how many: ${label}?`,
     answer: val,
     unit,
-    napkin: `Sports rules are fixed — great for exact or near-exact Fermi checks.`,
+    napkin: `Sports rules are fixed - great for exact or near-exact Fermi checks.`,
     source: "Official sport governing body rules",
   });
 }
@@ -704,7 +704,7 @@ for (const [label, val, unit] of HISTORY) {
     prompt: `In what ${unit}: ${label}?`,
     answer: val,
     unit,
-    napkin: `Anchor centuries: revolutions ~1700s–1800s, world wars early–mid 1900s, space age from 1957+.`,
+    napkin: `Anchor centuries: revolutions ~1700s-1800s, world wars early-mid 1900s, space age from 1957+.`,
     source: "Historical chronologies",
   });
 }
@@ -712,7 +712,7 @@ for (const [label, val, unit] of HISTORY) {
 for (const [label, val, unit] of EVERYDAY) {
   add({
     category: "everyday",
-    prompt: `How many ${unit} — ${label}?`,
+    prompt: `How many ${unit} - ${label}?`,
     answer: val,
     unit,
     napkin: `Unit conversions are pure estimation fuel. Memorize a few and multiply.`,
@@ -841,7 +841,7 @@ add({
 
 add({
   category: "everyday",
-  prompt: "How many piano tuners are in Chicago? (classic Fermi — modern metro ~9.5M people, estimate ~50–150)",
+  prompt: "How many piano tuners are in Chicago? (classic Fermi: modern metro ~9.5M people, estimate ~50-150)",
   answer: 100,
   unit: "tuners",
   napkin: "Classic teaching estimate: population × piano ownership × tunings/year ÷ tunings per tuner ≈ ~100.",
@@ -998,7 +998,7 @@ for (const [label, val] of OLYMPIC) {
     prompt: `What is the ${label}?`,
     answer: val,
     unit: label.includes("kilograms") ? "kg" : label.includes("centimeters") ? "cm" : "m",
-    napkin: `Olympic specs are standardized — great exact targets.`,
+    napkin: `Olympic specs are standardized - great exact targets.`,
     source: "IOC / FIFA / sport federations",
   });
 }
@@ -1038,7 +1038,7 @@ add({
   prompt: "About how many cars are produced worldwide per year?",
   answer: 85000000,
   unit: "cars",
-  napkin: "Global light vehicle production is typically ~80–90 million/year.",
+  napkin: "Global light vehicle production is typically ~80-90 million/year.",
   source: "OICA / industry statistics (rounded)",
 });
 
@@ -1065,7 +1065,7 @@ add({
   prompt: "About how many species of mammals are currently recognized?",
   answer: 6500,
   unit: "species",
-  napkin: "Mammal diversity is on the order of ~6,000–6,500 described species.",
+  napkin: "Mammal diversity is on the order of ~6,000-6,500 described species.",
   source: "Mammal Species of the World (rounded)",
 });
 
@@ -1291,7 +1291,7 @@ for (const [name, km2] of AREAS) {
     prompt: `What is the approximate land+area size of ${name} in square kilometers?`,
     answer: km2,
     unit: "km²",
-    napkin: `Russia ~17M km², USA/China/Canada ~9–10M, mid Europe ~50–500k, microstates <1k.`,
+    napkin: `Russia ~17M km², USA/China/Canada ~9-10M, mid Europe ~50-500k, microstates <1k.`,
     source: "CIA World Factbook / UN statistics (rounded)",
   });
 }

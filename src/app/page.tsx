@@ -11,7 +11,7 @@ const FAQ = [
   },
   {
     q: "Can I use a calculator?",
-    a: "Yep — tap the calculator icon while guessing. You can type or click the keys.",
+    a: "Yep! Tap the calculator icon while guessing. You can type or click the keys.",
   },
   {
     q: "How does scoring work?",
@@ -19,7 +19,7 @@ const FAQ = [
   },
   {
     q: "Can I pick categories?",
-    a: "Yes. Choose Geography, Nature, Space, Tech, Sports, Food, Science, Money, History, Everyday — or Allrounder for a mix.",
+    a: "Yes. Choose Geography, Nature, Space, Tech, Sports, Food, Science, Money, History, Everyday, or Allrounder for a mix.",
   },
 ];
 
@@ -176,7 +176,7 @@ export default function HomePage() {
               </h3>
               <p>
                 Get your round score, see how you did across three questions,
-                then play again in any category — or go allrounder.
+                then play again in any category, or go allrounder.
               </p>
             </div>
             <div className={`${styles.mockCard} ${styles.mockYellow}`}>
@@ -193,8 +193,8 @@ export default function HomePage() {
               <p>
                 Mini is built like a Fermi estimation game: hard-to-know
                 quantities you can still approach with assumptions. Every answer
-                is drawn from documented public facts — populations, heights,
-                science constants, sports rules, and more — with napkin-math
+                is drawn from documented public facts: populations, heights,
+                science constants, sports rules, and more, with napkin-math
                 hints after you lock in.
               </p>
             </div>
